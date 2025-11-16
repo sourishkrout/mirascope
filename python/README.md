@@ -5,21 +5,29 @@ This directory contains the Python implementation of Mirascope.
 ## Development Setup
 
 1. **Environment Variables**: Copy `.env.example` to `.env` and fill in your API keys:
-   ```bash
-   cp .env.example .env
-   # Edit .env with your API keys
-   ```
+
+```bash
+cp .env.example .env
+# Edit .env with your API keys
+```
 
 2. **Install Dependencies**:
 
-   ```bash
-   uv sync --all-extras --dev
-   ```
+```bash
+rm -rf .venv
+uv sync --all-extras --python 3.13
+source .venv/bin/activate
+```
+
+```bash
+uv build --wheel
+```
 
 3. **Run Tests**:
-   ```bash
-   uv run pytest
-   ```
+
+```bash {"terminalRows":"31"}
+uv run pytest
+```
 
 ## Testing
 
@@ -40,6 +48,7 @@ The project uses [inline-snapshot](https://15r10nk.github.io/inline-snapshot/) t
 - **Formatted Output**: Snapshots are automatically formatted with `ruff` for consistency
 
 Example:
+
 ```python
 def test_api_response():
     response = client.call(messages=[user("Hello")])
