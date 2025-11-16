@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Any, Generic, TypeVar
+from typing import Any, Generic, TypeVar, Union
 
 from ..content import ToolCall, ToolOutput
 from ..context import Context, DepsT
@@ -102,7 +104,7 @@ class AsyncToolkit(BaseToolkit[AsyncTool]):
         return await tool.execute(tool_call)
 
 
-class ContextToolkit(BaseToolkit[Tool | ContextTool[DepsT]], Generic[DepsT]):
+class ContextToolkit(BaseToolkit["Tool | ContextTool[DepsT]"], Generic[DepsT]):
     """A collection of `ContextTool`s, with helpers for getting and executing specific tools."""
 
     def execute(self, ctx: Context[DepsT], tool_call: ToolCall) -> ToolOutput[Jsonable]:
@@ -126,7 +128,7 @@ class ContextToolkit(BaseToolkit[Tool | ContextTool[DepsT]], Generic[DepsT]):
 
 
 class AsyncContextToolkit(
-    BaseToolkit[AsyncTool | AsyncContextTool[DepsT]], Generic[DepsT]
+    BaseToolkit["AsyncTool | AsyncContextTool[DepsT]"], Generic[DepsT]
 ):
     """A collection of `AsyncContextTool`s, with helpers for getting and executing specific tools."""
 
