@@ -97,9 +97,9 @@ class CallDecorator(Generic[ToolT, FormattableT]):
         is_async = _prompt_utils.is_async_promptable(fn)
 
         if is_context and is_async:
-            tools = cast(
-                Sequence[AsyncTool | AsyncContextTool[DepsT]] | None, self.tools
-            )
+            # Avoid problematic runtime use of parameterized generics under Python 3.13.
+            # Static typing for `tools` is provided by the overloads on `CallDecorator`.
+            tools = self.tools
             return AsyncContextCall(
                 fn=prompt(fn),
                 default_model=self.model,
@@ -107,7 +107,8 @@ class CallDecorator(Generic[ToolT, FormattableT]):
                 toolkit=AsyncContextToolkit(tools=tools),
             )
         elif is_context:
-            tools = cast(Sequence[Tool | ContextTool[DepsT]] | None, self.tools)
+            # See note above about avoiding runtime evaluation of generic unions.
+            tools = self.tools
             return ContextCall(
                 fn=prompt(fn),
                 default_model=self.model,
